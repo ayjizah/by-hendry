@@ -602,6 +602,11 @@ footer{border-top:1px solid var(--line);background:var(--surface);margin-top:44p
 .ai-banner p{margin:8px 0 0;color:var(--muted);font-size:14.5px;max-width:56ch}
 @media(min-width:900px){.ai-banner{flex-direction:row;align-items:center;justify-content:space-between;padding:34px 38px;gap:32px}.ai-banner .btn{flex:none}}
 
+
+.d-status{margin:4px 0 0;font-size:13px;color:var(--accent-dark);font-weight:500}
+.d-story{margin:12px 0 0}
+.footnotes{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:12.5px;display:grid;gap:4px}
+
 </style>
 </head>
 <body>
@@ -1015,7 +1020,11 @@ function viewProduct(){
         '<h1 class="d-title">' + esc(p.name) + '</h1>' +
         '<div class="d-meta"><span>Rating ' + p.rating.toFixed(1) + ' · ' + p.sold + ' terjual</span><span>·</span><span>' + p.cat + '</span></div>' +
         '<div class="d-price">' + fmt(p.price) + (p.old ? '<span class="p-old">' + fmt(p.old) + '</span>' : '') + '</div>' +
+        (out
+          ? '<p class="d-status">Dibuat ulang sesuai pesanan, sekitar 2 minggu</p>'
+          : '<p class="d-status">Siap kirim · tersisa ' + p.stock + ' pcs · dikirim dari atelier Bandung</p>') +
         '<p class="d-desc">' + esc(p.desc) + '</p>' +
+        '<p class="d-story"><button type="button" class="link" data-action="nav" data-view="about">Baca kisah By Hendry</button></p>' +
         '<div class="opt-group"><div class="opt-label">Warna <span>' + esc(sel.color) + '</span></div><div class="opt-row" role="group" aria-label="Pilih warna">' +
           p.colors.map(function(c){ return '<button type="button" class="opt color' + (sel.color===c.name?' on':'') + '" data-action="pick-color" data-val="' + esc(c.name) + '" aria-pressed="' + (sel.color===c.name) + '"><i style="background:' + c.hex + '"></i>' + esc(c.name) + '</button>'; }).join('') +
         '</div></div>' +
@@ -1034,7 +1043,7 @@ function viewProduct(){
         '<div class="facts">' +
           '<details open><summary>Pengiriman</summary><p>Dikirim dari Bandung dalam 1×24 jam setelah pembayaran. Kurir reguler estimasi 2–4 hari kerja, express 1–2 hari kerja. Gratis ongkir reguler untuk pembelian di atas Rp500.000.</p></details>' +
           '<details><summary>Cara &amp; bahan perawatan</summary><ul><li>Cuci mesin program lembut dengan air dingin</li><li>Jangan gunakan pemutih</li><li>Setrika pada suhu sedang</li><li>Hindari mengeringkan di bawah sinar matahari langsung</li></ul></details>' +
-          '<details><summary>Ukuran &amp; fit</summary><p>Model pada foto memakai ukuran M (tinggi 172 cm). Untuk potongan longgar, pilih ukuran biasa. Panduan lingkar dada: S 88–92 cm, M 93–97 cm, L 98–102 cm, XL 103–108 cm.</p><table class="size-table"><thead><tr><th>Ukuran</th><th>Dada</th><th>Panjang</th></tr></thead><tbody><tr><td>S</td><td>88–92 cm</td><td>110 cm</td></tr><tr><td>M</td><td>93–97 cm</td><td>112 cm</td></tr><tr><td>L</td><td>98–102 cm</td><td>114 cm</td></tr><tr><td>XL</td><td>103–108 cm</td><td>116 cm</td></tr></tbody></table><p>Butuh bantuan ukuran? Tanya asisten By Hendry lewat tombol chat.</p></details>' +
+          '<details><summary>Ukuran &amp; fit</summary><p>Model pada foto memakai ukuran M (tinggi 172 cm). Untuk potongan longgar, pilih ukuran biasa. Panduan lingkar dada: S 88–92 cm, M 93–97 cm, L 98–102 cm, XL 103–108 cm.</p><table class="size-table"><thead><tr><th>Ukuran</th><th>Dada</th><th>Panjang</th></tr></thead><tbody><tr><td>S</td><td>88–92 cm</td><td>110 cm</td></tr><tr><td>M</td><td>93–97 cm</td><td>112 cm</td></tr><tr><td>L</td><td>98–102 cm</td><td>114 cm</td></tr><tr><td>XL</td><td>103–108 cm</td><td>116 cm</td></tr></tbody></table><p>Butuh bantuan ukuran? Tanya asisten By Hendry lewat tombol chat.</p><ol class="footnotes"><li>Tinggi diukur berdiri tanpa alas kaki.</li><li>Panjang diukur dari bahu tertinggi hingga ujung bawah.</li><li>Lingkar dada diukur dari ketiak ke ketiak, lalu dikali dua.</li></ol></details>' +
           (p.stock === 0 ? '<details open><summary>Ketersediaan</summary><p>Model ini sedang habis. Dijahit ulang dalam batch kecil sekitar 2 minggu; hubungi admin lewat WhatsApp untuk daftar tunggu.</p></details>' : '') +
           '<details><summary>Retur &amp; tukar</summary><p>Retur atau tukar ukuran diterima dalam 7 hari setelah barang diterima, selama label masih terpasang dan barang belum dipakai atau dicuci. Lihat halaman Kebijakan Retur untuk detailnya.</p></details>' +
         '</div>' +
@@ -1264,22 +1273,26 @@ function viewOrders(){
 function viewProse(kind){
   var title = '', eyebrow = 'Informasi', lead = '', body = '';
   if (kind === 'about') {
-    eyebrow = 'Tentang'; title = 'Busana tenang dari Bandung';
-    lead = 'By Hendry adalah label fesyen lokal yang lahir di Bandung. Kami percaya pakaian yang baik tidak perlu ramai, cukup nyaman, rapi, dan dipakai berulang kali.';
+    eyebrow = 'Tentang'; title = 'Rumah mode dari Bandung';
+    lead = 'By Hendry menjahit pakaian dalam jumlah kecil, dengan tangan, untuk dipakai bertahun-tahun. Setiap helai dibuat di atelier Bandung bersama penjahit yang sudah lama bekerja dengan kami.';
     body =
+      '<h2>Lima hal yang kami jaga</h2><p>Di setiap jahitan By Hendry ada lima prinsip yang kami pegang, dari memilih kain hingga mengemas pesanan.</p>' +
       '<ol class="values-list">' +
-        '<li><span class="v-num">01</span><div><b>Produksi terbatas</b><p>Setiap model dijahit dalam jumlah kecil bersama penjahit lokal Bandung.</p></div></li>' +
-        '<li><span class="v-num">02</span><div><b>Bahan nyaman</b><p>Linen, katun primisima, dan tenun Priangan yang adem untuk iklim tropis.</p></div></li>' +
-        '<li><span class="v-num">03</span><div><b>Langsung ke pelanggan</b><p>Kami menjual melalui situs sendiri agar bisa lebih dekat dengan pembeli.</p></div></li>' +
+        '<li><span class="v-num">01</span><div><b>Kesabaran</b><p>Kami tidak terburu-buru. Setiap model melewati pemeriksaan kualitas dua kali sebelum dikemas.</p></div></li>' +
+        '<li><span class="v-num">02</span><div><b>Ketelitian</b><p>Ukuran, jahitan, dan detail kecil dikerjakan tangan oleh penjahit yang sama dari awal hingga akhir.</p></div></li>' +
+        '<li><span class="v-num">03</span><div><b>Kejujuran bahan</b><p>Kain yang kami pakai kami sebut apa adanya: linen, katun primisima, denim, atau tenun Priangan dari penenun lokal.</p></div></li>' +
+        '<li><span class="v-num">04</span><div><b>Produksi terbatas</b><p>Kami menjahit dalam batch kecil agar tidak ada sisa yang terbuang dan setiap pembeli mendapat barang yang utuh.</p></div></li>' +
+        '<li><span class="v-num">05</span><div><b>Kerendahan hati</b><p>Pakaian yang baik tidak perlu berisik. Kami merancang busana tenang yang bisa dipakai berulang kali.</p></div></li>' +
       '</ol>' +
-      '<h2>Cerita kami</h2><p>Berawal dari ruang jahit kecil di Bandung, By Hendry tumbuh bersama komunitas pelanggan yang menghargai pakaian sederhana namun tetap berkarakter. Setiap koleksi dirancang untuk dipakai sehari-hari — bekerja, kuliah, hingga acara akhir pekan.</p>' +
+      '<h2>Cerita kami</h2><p>Berawal dari ruang jahit kecil di Bandung, By Hendry tumbuh bersama komunitas pelanggan yang menghargai pakaian sederhana namun berkarakter. Setiap koleksi dirancang untuk dipakai sehari-hari: bekerja, kuliah, hingga acara akhir pekan.</p>' +
+      '<p>Kami percaya pakaian yang dijahit dengan benar akan menemani pemiliknya lebih lama. Itu sebabnya kami membatasi jumlah produksi dan menyediakan layanan jahit ulang untuk model yang habis.</p>' +
       '<h2>Cara kami bekerja</h2><ol class="values-list">' +
         '<li><span class="v-num">I</span><div><b>Konsultasi</b><p>Ceritakan acara dan gaya yang kamu cari. Kami bantu memilih model dan ukuran lewat chat atau WhatsApp.</p></div></li>' +
         '<li><span class="v-num">II</span><div><b>Pilih bahan</b><p>Kami menyiapkan potongan bahan dari kain yang tersedia di atelier, termasuk tenun Priangan terbatas.</p></div></li>' +
         '<li><span class="v-num">III</span><div><b>Dijahit tangan</b><p>Setiap helai dijahit di atelier Bandung dan diperiksa dua kali sebelum dikemas.</p></div></li>' +
         '<li><span class="v-num">IV</span><div><b>Dikirim ke rumahmu</b><p>Pesanan dikirim dengan kartu perawatan dan nomor pelacakan yang bisa dicek di halaman Status Pesanan.</p></div></li>' +
       '</ol>' +
-      '<h2>Kunjungi ruang jahit kami</h2><p>Kami membuka kunjungan terbatas dan pengambilan pesanan di atelier. Lihat halaman <button type="button" class="link" data-action="nav" data-view="contact">Kontak</button> untuk info kunjungan.</p>' +
+      '<h2>Kunjungi atelier kami</h2><p>Kami membuka kunjungan terbatas dan pengambilan pesanan di atelier. Lihat halaman <button type="button" class="link" data-action="nav" data-view="contact">Kontak</button> untuk info kunjungan.</p>' +
       '<div class="note-box">Teks halaman ini masih berupa contoh untuk prototype. Cerita, visi, dan detail brand akan disesuaikan dengan materi resmi dari klien.</div>';
   } else if (kind === 'contact') {
     eyebrow = 'Kontak'; title = 'Hubungi kami';
