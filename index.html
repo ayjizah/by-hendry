@@ -592,6 +592,16 @@ footer{border-top:1px solid var(--line);background:var(--surface);margin-top:44p
 @media (max-width:899px){ .chip-sm{min-height:42px;font-size:14px;padding:9px 15px} }
 .catalog-note{font-size:13px;color:var(--muted);margin-top:14px}
 
+
+.p-size{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.size-table{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:13px}
+.size-table th,.size-table td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;color:var(--muted)}
+.size-table th{color:var(--ink);font-weight:600}
+.ai-banner{display:flex;flex-direction:column;gap:16px;background:var(--accent-soft);border-radius:var(--radius);padding:24px 22px;align-items:flex-start}
+.ai-banner h2{margin:6px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.1}
+.ai-banner p{margin:8px 0 0;color:var(--muted);font-size:14.5px;max-width:56ch}
+@media(min-width:900px){.ai-banner{flex-direction:row;align-items:center;justify-content:space-between;padding:34px 38px;gap:32px}.ai-banner .btn{flex:none}}
+
 </style>
 </head>
 <body>
@@ -878,7 +888,7 @@ function productCard(p){
     '<div class="p-body"><span class="p-cat">' + p.cat + '</span>' +
     '<h3 class="p-name">' + esc(p.name) + '</h3>' +
     '<div class="p-price">' + fmt(p.price) + (p.old ? '<span class="p-old">' + fmt(p.old) + '</span>' : '') + '</div>' +
-    '<div class="p-rate">Rating ' + p.rating.toFixed(1) + ' · ' + p.sold + ' terjual</div></div>' +
+    '<div class="p-rate">' + p.sizes.join(' · ') + '</div></div>' +
   '</button>';
 }
 function crumbs(label, view){
@@ -918,6 +928,10 @@ function viewHome(){
     '<section class="section"><div class="lookbook">' +
       '<div class="lb-copy"><span class="eyebrow">Editor’s pick</span><h2>Lookbook Edisi Senja</h2><p>Siluet hangat untuk sore yang lebih panjang: dress midi, rajut lembut, dan warna tanah khas Bandung.</p><button type="button" class="btn btn-sm" data-action="go-cat" data-cat="Dress">Lihat Koleksi Dress</button></div>' +
       '<div class="lb-art"><img src="' + EDITORIAL.lookbook + '" alt="Lookbook Edisi Senja"></div>' +
+    '</div></section>' +
+    '<section class="section"><div class="ai-banner">' +
+      '<div><span class="eyebrow">Asisten belanja</span><h2>Butuh bantuan memilih?</h2><p>Asisten By Hendry membantu cari model, menyarankan ukuran, dan menjelaskan pengiriman atau retur. Kalau perlu, langsung tersambung ke admin lewat WhatsApp.</p></div>' +
+      '<button type="button" class="btn btn-primary" data-action="chat-toggle">Mulai chat</button>' +
     '</div></section>' +
     '<section class="section"><div class="sec-head"><div><h2>Kenapa By Hendry</h2></div></div><ol class="values-list">' +
       '<li><span class="v-num">01</span><div><b>Dijahit terbatas</b><p>Setiap model diproduksi dalam jumlah kecil agar kualitas terjaga.</p></div></li>' +
@@ -1020,6 +1034,8 @@ function viewProduct(){
         '<div class="facts">' +
           '<details open><summary>Pengiriman</summary><p>Dikirim dari Bandung dalam 1×24 jam setelah pembayaran. Kurir reguler estimasi 2–4 hari kerja, express 1–2 hari kerja. Gratis ongkir reguler untuk pembelian di atas Rp500.000.</p></details>' +
           '<details><summary>Cara &amp; bahan perawatan</summary><ul><li>Cuci mesin program lembut dengan air dingin</li><li>Jangan gunakan pemutih</li><li>Setrika pada suhu sedang</li><li>Hindari mengeringkan di bawah sinar matahari langsung</li></ul></details>' +
+          '<details><summary>Ukuran &amp; fit</summary><p>Model pada foto memakai ukuran M (tinggi 172 cm). Untuk potongan longgar, pilih ukuran biasa. Panduan lingkar dada: S 88–92 cm, M 93–97 cm, L 98–102 cm, XL 103–108 cm.</p><table class="size-table"><thead><tr><th>Ukuran</th><th>Dada</th><th>Panjang</th></tr></thead><tbody><tr><td>S</td><td>88–92 cm</td><td>110 cm</td></tr><tr><td>M</td><td>93–97 cm</td><td>112 cm</td></tr><tr><td>L</td><td>98–102 cm</td><td>114 cm</td></tr><tr><td>XL</td><td>103–108 cm</td><td>116 cm</td></tr></tbody></table><p>Butuh bantuan ukuran? Tanya asisten By Hendry lewat tombol chat.</p></details>' +
+          (p.stock === 0 ? '<details open><summary>Ketersediaan</summary><p>Model ini sedang habis. Dijahit ulang dalam batch kecil sekitar 2 minggu; hubungi admin lewat WhatsApp untuk daftar tunggu.</p></details>' : '') +
           '<details><summary>Retur &amp; tukar</summary><p>Retur atau tukar ukuran diterima dalam 7 hari setelah barang diterima, selama label masih terpasang dan barang belum dipakai atau dicuci. Lihat halaman Kebijakan Retur untuk detailnya.</p></details>' +
         '</div>' +
       '</div>' +
