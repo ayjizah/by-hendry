@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%2352141f%27/%3E%3Ctext x=%2732%27 y=%2742%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2728%27 font-style=%27italic%27 fill=%27%23f6f1e8%27%3ELB%3C/text%3E%3C/svg%3E">
-<title>Label Baru · Fesyen Lokal Bandung (Prototype PoC)</title>
-<meta name="description" content="Prototype toko daring Label Baru: katalog fesyen lokal Bandung, keranjang, checkout, pembayaran VA/QRIS simulasi, dan asisten AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%2352141f%27/%3E%3Ctext x=%2732%27 y=%2742%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2728%27 font-style=%27italic%27 fill=%27%23f6f1e8%27%3EBH%3C/text%3E%3C/svg%3E">
+<title>By Hendry · Rumah Mode Bandung (Prototype PoC)</title>
+<meta name="description" content="Prototype toko daring By Hendry: katalog rumah mode asal Bandung, keranjang, checkout, pembayaran VA/QRIS simulasi, dan asisten AI.">
 <style>/* Hallmark v2.0.0 · theme: custom editorial (genre editorial) · shape: Catalogue · job: buy · nav: wordmark, category links, order and cart actions · footer: mast with shop and help columns · hero: split stage, headline left, editorial photo right, action in hero · signature: real product photography with size and colour buy box
    pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, prototype inherits standard shop catalogue shapes; moved trust strip and values into hairline numbered rows, added editorial lookbook to break the grid */
 /* Hallmark · waive 24b · three off-grid nudges: 2px, 3px, 5px optical corrections · prototype keeps a 2px editorial spacing rhythm for serif captions and product card padding */
@@ -585,6 +585,13 @@ footer{border-top:1px solid var(--line);background:var(--surface);margin-top:44p
   .toast{font-size:14.5px;padding:12px 14px 12px 20px;bottom:96px}
 }
 
+
+.chip-n{font-size:11.5px;opacity:.7;margin-left:2px}
+.chip-sm{padding:7px 14px;min-height:38px;font-size:13px}
+.band-row{margin-top:8px}
+@media (max-width:899px){ .chip-sm{min-height:42px;font-size:14px;padding:9px 15px} }
+.catalog-note{font-size:13px;color:var(--muted);margin-top:14px}
+
 </style>
 </head>
 <body>
@@ -675,7 +682,7 @@ var SHAPES = {
     return '<path d="M240 270c0-110 120-110 120 0" fill="none" stroke="'+c2+'" stroke-width="14" stroke-linecap="round"/>' +
       '<path d="M190 276h220l30 340H160l30-340Z" fill="'+c1+'"/>' +
       '<rect x="226" y="352" width="148" height="104" rx="6" fill="'+c2+'" opacity=".25"/>' +
-      '<text x="300" y="414" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="'+c2+'" letter-spacing="3">LB</text>';
+      '<text x="300" y="414" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="'+c2+'" letter-spacing="3">BH</text>';
   },
   scarf: function(c1,c2){
     return '<path d="M208 172q-72 150-24 300 34 108 116 158 88-48 122-158 48-150-24-300-44 64-95 64t-95-64Z" fill="'+c1+'"/>' +
@@ -753,7 +760,7 @@ var CATS = ['Semua','Atasan','Dress','Outer','Bawahan','Aksesori'];
 
 /* ---------- Store ---------- */
 var STATE = {
-  view:'home', pid:null, cat:'Semua', q:'', sort:'populer',
+  view:'home', pid:null, cat:'Semua', q:'', sort:'populer', band:'all',
   cart:[], orders:[], activeOrder:null,
   sel:{ size:null, color:null, qty:1 },
   chatOpen:false, chat:null, chatBusy:false, unread:1, chatStarted:false,
@@ -831,7 +838,7 @@ function headerHTML(){
   nav += '<button type="button"' + (STATE.view === 'about' ? ' class="on"' : '') + ' data-action="nav" data-view="about">Tentang</button>';
   nav += '<button type="button"' + (STATE.view === 'contact' ? ' class="on"' : '') + ' data-action="nav" data-view="contact">Kontak</button>';
   return '<header class="hdr"><div class="wrap hdr-in">' +
-    '<button type="button" class="logo" data-action="nav" data-view="home" aria-label="Label Baru, beranda"><b>Label Baru</b><span></span></button>' +
+    '<button type="button" class="logo" data-action="nav" data-view="home" aria-label="By Hendry, beranda"><b>By Hendry</b><span></span></button>' +
     '<nav class="desk-nav" aria-label="Navigasi utama">' + nav + '</nav>' +
     '<div class="hdr-right">' +
       '<button type="button" class="icon-btn" data-action="nav" data-view="orders" aria-label="Status pesanan">' + ICONS.receipt + '</button>' +
@@ -842,12 +849,12 @@ function headerHTML(){
 function footerHTML(){
   return '<footer><div class="wrap">' +
     '<div class="foot-grid">' +
-      '<div class="foot-brand"><button type="button" class="logo" data-action="nav" data-view="home"><b>Label Baru</b><span></span></button><p>Label fesyen lokal asal Bandung. Busana tenang yang dijahit dalam jumlah terbatas.</p></div>' +
+      '<div class="foot-brand"><button type="button" class="logo" data-action="nav" data-view="home"><b>By Hendry</b><span></span></button><p>Rumah mode asal Bandung. Koleksi terbatas yang dijahit tangan dengan bahan pilihan.</p></div>' +
       '<div class="foot-col"><h4>Belanja</h4><button type="button" data-action="nav" data-view="catalog">Katalog</button><button type="button" data-action="nav" data-view="cart">Keranjang</button><button type="button" data-action="nav" data-view="orders">Status pesanan</button></div>' +
       '<div class="foot-col"><h4>Informasi</h4><button type="button" data-action="nav" data-view="about">Tentang</button><button type="button" data-action="nav" data-view="contact">Kontak</button><button type="button" data-action="nav" data-view="privacy">Kebijakan privasi</button><button type="button" data-action="nav" data-view="returns">Kebijakan retur</button></div>' +
       '<div class="foot-col"><h4>Bantuan</h4><button type="button" data-action="open-wa">WhatsApp admin</button><button type="button" data-action="chat-toggle">Tanya asisten AI</button><button type="button" data-action="reset-demo">Reset demo</button></div>' +
     '</div>' +
-    '<div class="foot-bottom"><span>© 2026 Label Baru · Prototype PoC · pembayaran disimulasikan, bukan toko aktif.</span><span>Dibuat di Bandung</span></div>' +
+    '<div class="foot-bottom"><span>© 2026 By Hendry · Prototype PoC · pembayaran disimulasikan, bukan toko aktif.</span><span>Dibuat di Bandung</span></div>' +
   '</div></footer>';
 }
 function bottomNavHTML(){
@@ -889,11 +896,11 @@ function viewHome(){
       '<div class="hero-copy">' +
         '<span class="eyebrow">Koleksi Edisi Bandung</span>' +
         '<h1>Busana tenang untuk hari yang panjang.</h1>' +
-        '<p>Label fesyen lokal dari Bandung. Dijahit dalam jumlah terbatas dengan bahan yang nyaman dipakai setiap hari.</p>' +
-        '<div class="hero-cta"><button type="button" class="btn btn-primary" data-action="nav" data-view="catalog">Belanja Koleksi</button><button type="button" class="btn btn-outline" data-action="nav" data-view="about">Kenali Label Baru</button></div>' +
+        '<p>Rumah mode asal Bandung. Koleksi terbatas, dijahit tangan, dibuat untuk dipakai bertahun-tahun.</p>' +
+        '<div class="hero-cta"><button type="button" class="btn btn-primary" data-action="nav" data-view="catalog">Belanja Koleksi</button><button type="button" class="btn btn-outline" data-action="nav" data-view="about">Kenali By Hendry</button></div>' +
         '<div class="hero-meta"><div><b>12</b>model terkurasi</div><div><b>4.8 / 5</b>rating pembeli</div><div><b>7 hari</b>retur mudah</div></div>' +
       '</div>' +
-      '<div class="hero-art"><img src="' + EDITORIAL.hero + '" alt="Koleksi terbaru Label Baru"></div>' +
+      '<div class="hero-art"><img src="' + EDITORIAL.hero + '" alt="Koleksi terbaru By Hendry"></div>' +
     '</section>' +
     '<div class="trust">' +
       '<div>' + ICONS.card + '<b>VA & QRIS</b>Bayar mudah</div>' +
@@ -912,7 +919,7 @@ function viewHome(){
       '<div class="lb-copy"><span class="eyebrow">Editor’s pick</span><h2>Lookbook Edisi Senja</h2><p>Siluet hangat untuk sore yang lebih panjang: dress midi, rajut lembut, dan warna tanah khas Bandung.</p><button type="button" class="btn btn-sm" data-action="go-cat" data-cat="Dress">Lihat Koleksi Dress</button></div>' +
       '<div class="lb-art"><img src="' + EDITORIAL.lookbook + '" alt="Lookbook Edisi Senja"></div>' +
     '</div></section>' +
-    '<section class="section"><div class="sec-head"><div><h2>Kenapa Label Baru</h2></div></div><ol class="values-list">' +
+    '<section class="section"><div class="sec-head"><div><h2>Kenapa By Hendry</h2></div></div><ol class="values-list">' +
       '<li><span class="v-num">01</span><div><b>Dijahit terbatas</b><p>Setiap model diproduksi dalam jumlah kecil agar kualitas terjaga.</p></div></li>' +
       '<li><span class="v-num">02</span><div><b>Bahan lokal pilihan</b><p>Linen, katun primisima, dan tenun dari pengrajin Jawa Barat.</p></div></li>' +
       '<li><span class="v-num">03</span><div><b>Langsung dari label</b><p>Belanja di situs resmi kami, tanpa perantara marketplace.</p></div></li>' +
@@ -920,9 +927,13 @@ function viewHome(){
   '</div></div>';
 }
 
+var BANDS = [{k:'all', label:'Semua harga'}, {k:'under', label:'Di bawah Rp250rb'}, {k:'mid', label:'Rp250rb–Rp400rb'}, {k:'over', label:'Di atas Rp400rb'}];
 function filteredProducts(){
   var list = PRODUCTS.slice();
   if (STATE.cat !== 'Semua') list = list.filter(function(p){ return p.cat === STATE.cat; });
+  if (STATE.band === 'under') list = list.filter(function(p){ return p.price < 250000; });
+  else if (STATE.band === 'mid') list = list.filter(function(p){ return p.price >= 250000 && p.price <= 400000; });
+  else if (STATE.band === 'over') list = list.filter(function(p){ return p.price > 400000; });
   if (STATE.q.trim()) {
     var q = STATE.q.trim().toLowerCase();
     list = list.filter(function(p){ return (p.name + ' ' + p.cat + ' ' + p.desc).toLowerCase().indexOf(q) > -1; });
@@ -940,18 +951,24 @@ function catalogGridHTML(){
   }
   return '<div class="products">' + list.map(productCard).join('') + '</div>';
 }
-function catalogCountHTML(){ return 'Menampilkan ' + filteredProducts().length + ' dari ' + PRODUCTS.length + ' produk'; }
+function catalogCountHTML(){ var n = filteredProducts().length; return n + ' dari ' + PRODUCTS.length + ' produk'; }
+function catCount(c){ return c === 'Semua' ? PRODUCTS.length : PRODUCTS.filter(function(p){ return p.cat === c; }).length; }
+function activeFilterCount(){ return (STATE.cat !== 'Semua' ? 1 : 0) + (STATE.band !== 'all' ? 1 : 0) + (STATE.q.trim() ? 1 : 0); }
+function resetBtnHTML(){ return activeFilterCount() ? '<button type="button" class="link" data-action="clear-filter">Reset filter (' + activeFilterCount() + ')</button>' : ''; }
 
 function viewCatalog(){
   return '<div class="view"><div class="wrap">' +
-    '<div class="page-head"><span class="eyebrow">Katalog</span><h1>Semua Koleksi</h1><p>Pilih kategori atau cari langsung model yang kamu inginkan.</p></div>' +
+    '<div class="page-head"><span class="eyebrow">Koleksi</span><h1>Koleksi Terbaru</h1><p>Dua belas model pilihan musim ini. Saring berdasarkan kategori, harga, atau cari langsung namanya.</p></div>' +
     '<div class="toolbar">' +
-      '<div class="search">' + ICONS.search + '<input id="cat-search" type="search" placeholder="Cari kemeja, dress, celana…" value="' + esc(STATE.q) + '" aria-label="Cari produk"></div>' +
+      '<div class="search">' + ICONS.search + '<input id="cat-search" type="search" placeholder="Cari dress, blouse, celana…" value="' + esc(STATE.q) + '" aria-label="Cari produk"></div>' +
       '<div class="chips-row" role="tablist" aria-label="Filter kategori">' + CATS.map(function(c){
-        return '<button type="button" role="tab" aria-selected="' + (STATE.cat === c) + '" class="chip' + (STATE.cat === c ? ' on' : '') + '" data-action="filter-cat" data-cat="' + c + '">' + c + '</button>';
+        return '<button type="button" role="tab" aria-selected="' + (STATE.cat === c) + '" class="chip' + (STATE.cat === c ? ' on' : '') + '" data-action="filter-cat" data-cat="' + c + '">' + c + ' <span class="chip-n">' + catCount(c) + '</span></button>';
       }).join('') + '</div>' +
     '</div>' +
-    '<div class="filter-line"><span id="cat-count">' + catalogCountHTML() + '</span>' +
+    '<div class="chips-row band-row" role="tablist" aria-label="Filter harga">' + BANDS.map(function(b){
+      return '<button type="button" role="tab" aria-selected="' + (STATE.band === b.k) + '" class="chip chip-sm' + (STATE.band === b.k ? ' on' : '') + '" data-action="filter-band" data-band="' + b.k + '">' + b.label + '</button>';
+    }).join('') + '</div>' +
+    '<div class="filter-line"><span id="cat-count">' + catalogCountHTML() + '</span><span id="filter-reset">' + resetBtnHTML() + '</span>' +
       '<select id="cat-sort" aria-label="Urutkan produk">' +
         '<option value="populer"' + (STATE.sort==='populer'?' selected':'') + '>Terpopuler</option>' +
         '<option value="baru"' + (STATE.sort==='baru'?' selected':'') + '>Terbaru</option>' +
@@ -1232,37 +1249,43 @@ function viewProse(kind){
   var title = '', eyebrow = 'Informasi', lead = '', body = '';
   if (kind === 'about') {
     eyebrow = 'Tentang'; title = 'Busana tenang dari Bandung';
-    lead = 'Label Baru adalah label fesyen lokal yang lahir di Bandung. Kami percaya pakaian yang baik tidak perlu ramai, cukup nyaman, rapi, dan dipakai berulang kali.';
+    lead = 'By Hendry adalah label fesyen lokal yang lahir di Bandung. Kami percaya pakaian yang baik tidak perlu ramai, cukup nyaman, rapi, dan dipakai berulang kali.';
     body =
       '<ol class="values-list">' +
         '<li><span class="v-num">01</span><div><b>Produksi terbatas</b><p>Setiap model dijahit dalam jumlah kecil bersama penjahit lokal Bandung.</p></div></li>' +
         '<li><span class="v-num">02</span><div><b>Bahan nyaman</b><p>Linen, katun primisima, dan tenun Priangan yang adem untuk iklim tropis.</p></div></li>' +
         '<li><span class="v-num">03</span><div><b>Langsung ke pelanggan</b><p>Kami menjual melalui situs sendiri agar bisa lebih dekat dengan pembeli.</p></div></li>' +
       '</ol>' +
-      '<h2>Cerita kami</h2><p>Berawal dari ruang jahit kecil di Bandung, Label Baru tumbuh bersama komunitas pelanggan yang menghargai pakaian sederhana namun tetap berkarakter. Setiap koleksi dirancang untuk dipakai sehari-hari — bekerja, kuliah, hingga acara akhir pekan.</p>' +
-      '<h2>Kunjungi ruang jahit kami</h2><p>Kami membuka kunjungan terbatas dan pengambilan pesanan di alamat studio. Lihat halaman <button type="button" class="link" data-action="nav" data-view="contact">Kontak</button> untuk info kunjungan.</p>' +
+      '<h2>Cerita kami</h2><p>Berawal dari ruang jahit kecil di Bandung, By Hendry tumbuh bersama komunitas pelanggan yang menghargai pakaian sederhana namun tetap berkarakter. Setiap koleksi dirancang untuk dipakai sehari-hari — bekerja, kuliah, hingga acara akhir pekan.</p>' +
+      '<h2>Cara kami bekerja</h2><ol class="values-list">' +
+        '<li><span class="v-num">I</span><div><b>Konsultasi</b><p>Ceritakan acara dan gaya yang kamu cari. Kami bantu memilih model dan ukuran lewat chat atau WhatsApp.</p></div></li>' +
+        '<li><span class="v-num">II</span><div><b>Pilih bahan</b><p>Kami menyiapkan potongan bahan dari kain yang tersedia di atelier, termasuk tenun Priangan terbatas.</p></div></li>' +
+        '<li><span class="v-num">III</span><div><b>Dijahit tangan</b><p>Setiap helai dijahit di atelier Bandung dan diperiksa dua kali sebelum dikemas.</p></div></li>' +
+        '<li><span class="v-num">IV</span><div><b>Dikirim ke rumahmu</b><p>Pesanan dikirim dengan kartu perawatan dan nomor pelacakan yang bisa dicek di halaman Status Pesanan.</p></div></li>' +
+      '</ol>' +
+      '<h2>Kunjungi ruang jahit kami</h2><p>Kami membuka kunjungan terbatas dan pengambilan pesanan di atelier. Lihat halaman <button type="button" class="link" data-action="nav" data-view="contact">Kontak</button> untuk info kunjungan.</p>' +
       '<div class="note-box">Teks halaman ini masih berupa contoh untuk prototype. Cerita, visi, dan detail brand akan disesuaikan dengan materi resmi dari klien.</div>';
   } else if (kind === 'contact') {
     eyebrow = 'Kontak'; title = 'Hubungi kami';
-    lead = 'Tim admin Label Baru siap membantu pertanyaan seputar produk, ukuran, pesanan, dan pengiriman.';
+    lead = 'Tim admin By Hendry siap membantu pertanyaan seputar produk, ukuran, pesanan, dan pengiriman.';
     body =
       '<div class="contact-grid">' +
         '<div class="contact-card"><h3>WhatsApp</h3><p>+62 812-3456-7890<br>Balasan tercepat pada jam kerja.</p><a class="btn btn-wa btn-sm" href="https://wa.me/' + WA_NUMBER + '" target="_blank" rel="noopener">' + ICONS.wa + ' Chat WhatsApp</a></div>' +
-        '<div class="contact-card"><h3>Email</h3><p>halo@labelbaru.id<br>Untuk pertanyaan resmi dan kerja sama.</p><a class="btn btn-outline btn-sm" href="mailto:halo@labelbaru.id">Kirim email</a></div>' +
-        '<div class="contact-card"><h3>Studio Bandung</h3><p>Jl. Braga No. 00, Sumur Bandung, Kota Bandung, Jawa Barat 40111<br>Kunjungan dengan perjanjian terlebih dahulu.</p></div>' +
+        '<div class="contact-card"><h3>Email</h3><p>halo@byhendry.id<br>Untuk pertanyaan resmi dan kerja sama.</p><a class="btn btn-outline btn-sm" href="mailto:halo@byhendry.id">Kirim email</a></div>' +
+        '<div class="contact-card"><h3>Atelier Bandung</h3><p>Jl. Braga No. 00, Sumur Bandung, Kota Bandung, Jawa Barat 40111<br>Kunjungan dengan perjanjian terlebih dahulu.</p></div>' +
         '<div class="contact-card"><h3>Jam operasional</h3><p>Senin–Sabtu, 09.00–17.00 WIB<br>Minggu dan hari libur nasional tutup.</p></div>' +
       '</div>' +
       '<div class="note-box">Alamat, nomor, dan email di atas adalah placeholder untuk prototype dan belum dapat dikirimi pesan.</div>';
   } else if (kind === 'privacy') {
     eyebrow = 'Legal'; title = 'Kebijakan privasi';
-    lead = 'Kebijakan ini menjelaskan bagaimana Label Baru mengumpulkan dan menggunakan data pelanggan.';
+    lead = 'Kebijakan ini menjelaskan bagaimana By Hendry mengumpulkan dan menggunakan data pelanggan.';
     body =
       '<h2>Data yang kami kumpulkan</h2><p>Saat kamu membuat pesanan atau menghubungi kami, kami dapat mengumpulkan nama, nomor WhatsApp, email, dan alamat pengiriman.</p>' +
       '<h2>Cara kami menggunakan data</h2><p>Data dipakai untuk memproses pesanan, mengirim konfirmasi, menghubungi terkait kendala pengiriman, dan meningkatkan layanan. Kami tidak menjual data pelanggan kepada pihak lain.</p>' +
       '<h2>Berbagi dengan pihak ketiga</h2><p>Data terbatas dibagikan kepada penyedia jasa pengiriman dan layanan pembayaran hanya sepanjang diperlukan untuk menyelesaikan pesanan.</p>' +
       '<h2>Penyimpanan &amp; keamanan</h2><p>Data disimpan dengan akses terbatas dan langkah keamanan yang wajar. Kamu dapat meminta koreksi atau penghapusan data kapan saja.</p>' +
       '<h2>Hak kamu</h2><ul><li>Meminta salinan data pribadi yang kami simpan</li><li>Meminta perbaikan data yang tidak akurat</li><li>Meminta penghapusan data melalui admin</li></ul>' +
-      '<h2>Kontak</h2><p>Pertanyaan privasi dapat dikirim ke halo@labelbaru.id.</p>' +
+      '<h2>Kontak</h2><p>Pertanyaan privasi dapat dikirim ke halo@byhendry.id.</p>' +
       '<div class="note-box">Dokumen contoh untuk prototype. Teks final perlu ditinjau dan disetujui klien sebelum toko diluncurkan.</div>';
   } else {
     eyebrow = 'Legal'; title = 'Kebijakan retur &amp; tukar';
@@ -1298,19 +1321,22 @@ function render(){
   renderChat();
 }
 
+function updateCatalog(){
+  var g = document.getElementById('cat-grid'); if (g) g.innerHTML = catalogGridHTML();
+  var c = document.getElementById('cat-count'); if (c) c.textContent = catalogCountHTML();
+  var r = document.getElementById('filter-reset'); if (r) r.innerHTML = resetBtnHTML();
+}
 function bindView(){
-  var grid = document.getElementById('cat-grid');
   if (STATE.view === 'catalog') {
     var search = document.getElementById('cat-search');
     search.addEventListener('input', function(){
       STATE.q = search.value;
-      document.getElementById('cat-grid').innerHTML = catalogGridHTML();
-      document.getElementById('cat-count').textContent = catalogCountHTML();
+      updateCatalog();
     });
     var sort = document.getElementById('cat-sort');
     sort.addEventListener('change', function(){
       STATE.sort = sort.value;
-      document.getElementById('cat-grid').innerHTML = catalogGridHTML();
+      updateCatalog();
     });
   }
   if (STATE.view === 'checkout') {
@@ -1428,10 +1454,10 @@ function confirmPay(){
 var CHAT_CHIPS = ['Katalog & harga', 'Ongkir', 'Cara bayar', 'Retur & tukar', 'Hubungi admin'];
 function chatInit(){
   if (STATE.chat) return;
-  STATE.chat = [{ from:'bot', text:'Halo! Aku asisten Label Baru. Mau tanya harga, ukuran, pengiriman, atau rekomendasi produk? Silakan pilih topik atau ketik pertanyaanmu.', escalate:false }];
+  STATE.chat = [{ from:'bot', text:'Halo! Aku asisten By Hendry. Mau tanya harga, ukuran, pengiriman, atau rekomendasi produk? Silakan pilih topik atau ketik pertanyaanmu.', escalate:false }];
 }
 function waLink(text){
-  return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text || 'Halo Admin Label Baru, saya ingin bertanya.');
+  return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text || 'Halo Admin By Hendry, saya ingin bertanya.');
 }
 function productMatches(t){
   var out = [];
@@ -1496,7 +1522,7 @@ function chatReply(raw){
     return { text:'Admin kami melayani Senin–Sabtu, 09.00–17.00 WIB. Website bisa dibeli kapan saja. Di luar jam kerja, pesanan dan chat akan dibalas pada hari kerja berikutnya.' };
   }
   if (/tentang|dimana|di mana|alamat|lokasi|toko|bandung|offline|studio/.test(t)) {
-    return { text:'Label Baru adalah label fesyen lokal asal Bandung. Studio kami ada di Jl. Braga No. 00, Bandung, dan kunjungan bisa dilakukan dengan perjanjian lewat admin WhatsApp. Detailnya ada di halaman Kontak.' };
+    return { text:'By Hendry adalah label fesyen lokal asal Bandung. Studio kami ada di Jl. Braga No. 00, Bandung, dan kunjungan bisa dilakukan dengan perjanjian lewat admin WhatsApp. Detailnya ada di halaman Kontak.' };
   }
   if (/terima kasih|makasih|thanks|oke|ok|sip/.test(t)) {
     return { text:'Sama-sama! Kalau masih ada yang mau ditanyakan, aku siap bantu.' };
@@ -1512,8 +1538,8 @@ function openChat(){
   var root = document.getElementById('chat-root');
   root.innerHTML =
     '<button type="button" class="chat-fab" data-action="chat-toggle" aria-label="Buka asisten AI">' + ICONS.chat + '<span class="lbl">Tanya asisten</span></button>' +
-    '<section class="chat-panel" role="dialog" aria-label="Asisten AI Label Baru" aria-modal="false">' +
-      '<div class="chat-head"><div class="chat-av">LB</div><div><b>Asisten Label Baru</b><small><i></i>Online · jawaban otomatis (demo)</small></div><button type="button" class="icon-btn" style="margin-left:auto" data-action="chat-close" aria-label="Tutup chat">' + ICONS.close + '</button></div>' +
+    '<section class="chat-panel" role="dialog" aria-label="Asisten AI By Hendry" aria-modal="false">' +
+      '<div class="chat-head"><div class="chat-av">BH</div><div><b>Asisten By Hendry</b><small><i></i>Online · jawaban otomatis (demo)</small></div><button type="button" class="icon-btn" style="margin-left:auto" data-action="chat-close" aria-label="Tutup chat">' + ICONS.close + '</button></div>' +
       '<div class="chat-body" id="chat-body"></div>' +
       '<div class="chat-chips">' + CHAT_CHIPS.map(function(c){ return '<button type="button" class="chat-chip" data-action="chat-chip" data-text="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
       '<div class="chat-input"><input id="chat-input" type="text" placeholder="Tulis pertanyaan…" aria-label="Tulis pertanyaan untuk asisten" autocomplete="off"><button type="button" data-action="chat-send" aria-label="Kirim pesan">' + ICONS.send + '</button></div>' +
@@ -1552,7 +1578,7 @@ function renderChat(){
       }).join('') + '</div>';
     }
     if (m.escalate) {
-      inner += '<a class="btn btn-wa btn-sm" href="' + waLink('Halo Admin Label Baru, saya ingin bertanya.') + '" target="_blank" rel="noopener">' + ICONS.wa + ' Chat admin via WhatsApp</a>';
+      inner += '<a class="btn btn-wa btn-sm" href="' + waLink('Halo Admin By Hendry, saya ingin bertanya.') + '" target="_blank" rel="noopener">' + ICONS.wa + ' Chat admin via WhatsApp</a>';
     }
     return '<div class="msg-wrap">' + inner + '</div>';
   }).join('');
@@ -1604,18 +1630,25 @@ document.addEventListener('click', function(e){
     if (STATE.chatOpen) closeChat();
     pickProduct(id);
   }
-  else if (a === 'go-cat') { STATE.cat = el.getAttribute('data-cat'); STATE.q = ''; go('catalog'); }
+  else if (a === 'go-cat') { STATE.cat = el.getAttribute('data-cat'); STATE.q = ''; STATE.band = 'all'; go('catalog'); }
   else if (a === 'filter-cat') {
     STATE.cat = el.getAttribute('data-cat');
     document.querySelectorAll('[data-action="filter-cat"]').forEach(function(b){
       var on = b.getAttribute('data-cat') === STATE.cat;
       b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
     });
-    document.getElementById('cat-grid').innerHTML = catalogGridHTML();
-    document.getElementById('cat-count').textContent = catalogCountHTML();
+    updateCatalog();
+  }
+  else if (a === 'filter-band') {
+    STATE.band = el.getAttribute('data-band');
+    document.querySelectorAll('[data-action="filter-band"]').forEach(function(b){
+      var on = b.getAttribute('data-band') === STATE.band;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
+    });
+    updateCatalog();
   }
   else if (a === 'clear-filter') {
-    STATE.cat = 'Semua'; STATE.q = ''; STATE.sort = 'populer';
+    STATE.cat = 'Semua'; STATE.q = ''; STATE.sort = 'populer'; STATE.band = 'all';
     render();
   }
   else if (a === 'pick-color') { STATE.sel.color = el.getAttribute('data-val'); render(); }
@@ -1681,15 +1714,15 @@ document.addEventListener('click', function(e){
     }
   }
   else if (a === 'open-wa') {
-    window.open(waLink('Halo Admin Label Baru, saya ingin bertanya.'), '_blank', 'noopener');
+    window.open(waLink('Halo Admin By Hendry, saya ingin bertanya.'), '_blank', 'noopener');
   }
   else if (a === 'open-wa-order') {
     var oid4 = el.getAttribute('data-id');
-    window.open(waLink('Halo Admin Label Baru, saya ingin menanyakan pesanan ' + oid4 + '.'), '_blank', 'noopener');
+    window.open(waLink('Halo Admin By Hendry, saya ingin menanyakan pesanan ' + oid4 + '.'), '_blank', 'noopener');
   }
   else if (a === 'reset-demo') {
     STATE.cart = []; STATE.orders = []; STATE.activeOrder = null; STATE.chat = null; STATE.chatStarted = false; STATE.chatOpen = false; STATE.unread = 1;
-    STATE.cat = 'Semua'; STATE.q = ''; STATE.sort = 'populer'; STATE.pid = null; STATE.sel = { size:null, color:null, qty:1 };
+    STATE.cat = 'Semua'; STATE.q = ''; STATE.sort = 'populer'; STATE.band = 'all'; STATE.pid = null; STATE.sel = { size:null, color:null, qty:1 };
     persist(); render(); go('home'); toast('Demo dikembalikan ke kondisi awal');
   }
   else if (a === 'chat-toggle') { if (STATE.chatOpen) closeChat(); else openChat(); }
